@@ -1,0 +1,4 @@
+﻿horario;acao;parametro;resultado;detalhe
+"01/12/2026 17:31:32.122";"Conectar";"-";"SUCESSO";"Confirmada"
+"01/12/2026 17:31:32.122";"ConsultarBateria";"-";"SUCESSO";"Bateria: 29%"
+"01/12/2026 17:31:32.122";"Missao";"-";"RECUSADA";"Bateria de 29% abaixo do mínimo de 30%"

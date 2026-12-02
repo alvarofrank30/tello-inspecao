@@ -1,0 +1,9 @@
+﻿horario;acao;parametro;resultado;detalhe
+"01/12/2026 17:31:32.130";"Conectar";"-";"SUCESSO";"Confirmada"
+"01/12/2026 17:31:32.130";"ConsultarBateria";"-";"SUCESSO";"Bateria: 80%"
+"01/12/2026 17:31:32.130";"Decolar";"-";"SUCESSO";"Confirmada"
+"01/12/2026 17:31:32.130";"Avancar";"100 cm";"SUCESSO";"Confirmada"
+"01/12/2026 17:31:32.130";"GirarDireita";"90 graus";"SUCESSO";"Confirmada"
+"01/12/2026 17:31:32.131";"Avancar";"60 cm";"NAO_CONFIRMADA";"Comando 'forward 60' não confirmado pelo drone."
+"01/12/2026 17:31:32.131";"PousoDeSeguranca";"-";"SUCESSO";"Pouso confirmado"
+"01/12/2026 17:31:32.131";"Missao";"-";"INTERROMPIDA";"Distância confirmada: 100 de 320 cm"
