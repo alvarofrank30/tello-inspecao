@@ -19,8 +19,10 @@ src/main/java/br/edu/tello
 └── ui/                  Console (teclado), PainelPrincipal (janela), PainelPercurso (desenho)
 src/test/java/br/edu/tello
 ├── TestesDeAceitacao.java   verifica os 4 cenários do enunciado no simulador
-└── TelloFalso.java          servidor UDP que imita o Tello
+├── TelloFalso.java          servidor UDP que imita o Tello (console)
+└── TelloVirtual.java        o mesmo, com janela: drone animado, log, falha programável
 relatorios-exemplo/          relatório de cada cenário
+scripts/                     executar, testar e tello_virtual (.bat para Windows, .sh para Linux/Mac)
 ```
 
 ## Requisitos
@@ -29,6 +31,34 @@ relatorios-exemplo/          relatório de cada cenário
 - Maven (opcional; o projeto também roda pela IDE)
 
 ## Como executar
+
+### Scripts de atalho (mais rápido)
+
+Precisam apenas do JDK 17+ instalado. Cada um compila o projeto e executa.
+
+| Script | O que faz |
+|---|---|
+| `executar` | Abre a interface gráfica (`MainGui`). Com o argumento `console`, usa o menu de texto |
+| `testar` | Roda os 4 cenários de aceitação no simulador e grava os CSV em `relatorios-exemplo/` |
+| `tello_virtual` | Abre o **Tello Virtual** (janela) em UDP 8889: mostra o drone se movendo, o log dos comandos e permite programar falhas |
+
+- **Windows:** dê dois cliques em `scripts\executar.bat`, `scripts\testar.bat` ou `scripts\tello_virtual.bat`
+  (ou, no terminal, `scripts\executar.bat console`)
+- **Linux/Mac:** `./scripts/executar.sh`, `./scripts/testar.sh`, `./scripts/tello_virtual.sh` (se necessário, `chmod +x scripts/*.sh`)
+
+Para testar o modo real sem o drone: rode `tello_virtual`, depois `executar`, escolha **Tello real**
+e use o endereço `127.0.0.1`.
+
+### Tello Virtual
+
+Servidor UDP com janela que se comporta como o Tello:
+
+- executa um comando por vez e só responde `ok` ao **terminar** o movimento;
+- pousa sozinho após **15 s sem comandos** (o contador aparece na tela);
+- bateria configurável e **falha programável** em um `forward` escolhido: perde o comando,
+  executa mas não responde, ou responde `error`.
+
+![Tello Virtual](docs/img/tello-virtual.png)
 
 ### IntelliJ IDEA
 
@@ -132,6 +162,9 @@ Todas as entradas acontecem antes da decolagem, pois o Tello pousa sozinho após
   descarta respostas antigas antes de cada envio, o que reduz o risco, mas não o elimina.
 - Se o Wi-Fi cair durante o voo, o programa apenas registra a falha e tenta pousar.
 - O simulador assume, no caso de falta de resposta, que o movimento foi executado.
+- O tempo limite de cada movimento no `DroneTello` é de **10 s**, menor que os 15 s do pouso automático
+  do Tello: assim, o pouso de segurança enviado após uma falta de resposta chega antes de o drone
+  pousar sozinho.
 - O modo real não foi testado com o drone físico neste repositório de apoio; foi testado contra o
   `TelloFalso`. _(Atualizem esta linha após o teste com o drone.)_
 

@@ -5,7 +5,6 @@ import br.edu.tello.excecao.DroneException;
 
 public class Avancar extends AcaoDeVoo {
 
-    /** Limites aceitos pelo SDK do Tello. */
     public static final int MINIMO = 20;
     public static final int MAXIMO = 500;
 

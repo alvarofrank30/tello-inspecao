@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Acumula o histórico da missão e o grava em CSV. */
 public class RelatorioMissao {
 
     private static final DateTimeFormatter HORARIO =
@@ -28,24 +27,21 @@ public class RelatorioMissao {
         ouvinte.accept(registro);
     }
 
-    /** Recebe cada registro assim que ele é criado (usado pela interface gráfica). */
     public void setOuvinte(Consumer<Registro> ouvinte) {
         this.ouvinte = ouvinte == null ? r -> { } : ouvinte;
     }
 
-    /** @return cópia somente para leitura do histórico */
     public List<Registro> getRegistros() {
         return List.copyOf(registros);
     }
 
-    /** @return caminho do arquivo criado dentro do diretório informado */
     public Path salvar(Path diretorio) throws IOException {
         Files.createDirectories(diretorio);
         Path arquivo = diretorio.resolve(
                 "missao-" + LocalDateTime.now().format(NOME_ARQUIVO) + ".csv");
 
         try (BufferedWriter saida = Files.newBufferedWriter(arquivo, StandardCharsets.UTF_8)) {
-            saida.write('﻿'); // faz o Excel reconhecer os acentos
+            saida.write('﻿');
             saida.write("horario;acao;parametro;resultado;detalhe");
             saida.newLine();
             for (Registro r : registros) {

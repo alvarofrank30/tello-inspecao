@@ -12,7 +12,6 @@ import br.edu.tello.excecao.FalhaComunicacaoException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Conhece o percurso retangular e controla a sua execução. */
 public class Missao {
 
     public static final int BATERIA_MINIMA = 30;
@@ -23,10 +22,6 @@ public class Missao {
         this(comprimentoCm, larguraCm, Avancar.MAXIMO);
     }
 
-    /**
-     * @param limiteCm maior lado permitido no espaço de voo
-     * @throws IllegalArgumentException se alguma medida for inválida
-     */
     public Missao(int comprimentoCm, int larguraCm, int limiteCm) {
         if (limiteCm < Avancar.MINIMO || limiteCm > Avancar.MAXIMO) {
             throw new IllegalArgumentException("O limite do espaço deve estar entre "
@@ -45,7 +40,6 @@ public class Missao {
         acoes.add(new Pousar());
     }
 
-    /** @return as ações na ordem de execução, somente para leitura */
     public List<AcaoDeVoo> getAcoes() {
         return List.copyOf(acoes);
     }
@@ -109,7 +103,6 @@ public class Missao {
         return false;
     }
 
-    /** Registra a falha e tenta pousar, sem repetir a ação que falhou. */
     private ResultadoMissao interromper(Drone drone, RelatorioMissao relatorio, AcaoDeVoo acao,
                                         StatusRegistro status, DroneException e, int distancia) {
         relatorio.registrar(acao.getNome(), acao.getParametro(), status, e.getMessage());

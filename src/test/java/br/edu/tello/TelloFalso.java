@@ -4,10 +4,6 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.nio.charset.StandardCharsets;
 
-/**
- * Servidor UDP que imita o Tello, para testar o DroneTello sem o drone.
- * Uso: TelloFalso [bateria] [numero do avanço sem resposta, 0 = nenhum] [porta]
- */
 public class TelloFalso {
 
     public static void main(String[] args) throws Exception {

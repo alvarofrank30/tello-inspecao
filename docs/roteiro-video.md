@@ -35,7 +35,8 @@ janela reutiliza `Missao` e que a execução roda em `SwingWorker`.
 ## 5. Integração com o SDK (1 min)
 Abram `DroneTello` e mostrem a tabela de comandos (`command`, `battery?`, `takeoff`,
 `forward`, `cw`, `land`), o `DatagramSocket`, a espera pela resposta e o tratamento de
-`ok`/`error`/silêncio. Mostrem o `TelloFalso` ou o voo real.
+`ok`/`error`/silêncio. Mostrem o **Tello Virtual** (`tello_virtual`) recebendo os comandos e se movendo, ou o voo real.
+No Tello Virtual, programem "Executa, mas não responde" no 2º forward e mostrem o cenário de falha pelo UDP.
 
 ## 6. Limitações e encerramento (30 s)
 - Resposta UDP atrasada; Wi-Fi caindo; simulador assume que o movimento ocorreu.

@@ -13,10 +13,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
-/**
- * Executa os quatro cenários de aceitação no simulador e grava um relatório de
- * cada um em relatorios-exemplo/. Execute a partir da pasta do projeto.
- */
 public class TestesDeAceitacao {
 
     private static final Path SAIDA = Path.of("relatorios-exemplo");

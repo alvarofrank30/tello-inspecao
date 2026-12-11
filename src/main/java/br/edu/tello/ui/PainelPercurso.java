@@ -11,7 +11,6 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Desenha o retângulo planejado e, no simulador, o trajeto do drone. */
 public class PainelPercurso extends JPanel {
 
     private static final int MARGEM = 46;
@@ -40,7 +39,6 @@ public class PainelPercurso extends JPanel {
         definirRetangulo(0, 0);
     }
 
-    /** Começa a acompanhar a posição do drone a partir da origem. */
     public void iniciarAcompanhamento(boolean posicaoConhecida) {
         trilha.clear();
         acompanhando = posicaoConhecida;
@@ -82,7 +80,6 @@ public class PainelPercurso extends JPanel {
         double x0 = (getWidth() - largTela) / 2;
         double y0 = (getHeight() + altTela) / 2;
 
-        // Retângulo planejado. Origem embaixo à esquerda; o drone sobe e depois vai para a direita.
         g2.setColor(new Color(150, 150, 150));
         g2.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f,
                 new float[]{6f, 6f}, 0f));

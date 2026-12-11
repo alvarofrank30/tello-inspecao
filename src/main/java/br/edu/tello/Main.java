@@ -15,7 +15,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
-/** Ponto de entrada: coleta os dados, confirma o plano e dispara a missão. */
 public class Main {
 
     public static void main(String[] args) {
@@ -25,8 +24,6 @@ public class Main {
         System.out.println("2 - Tello real");
         boolean real = console.lerInteiro("Modo: ", 1, 2) == 2;
 
-        // Todas as entradas acontecem antes da decolagem.
-        // A escolha do tipo de drone acontece uma única vez, aqui.
         DroneSimulado simulado = null;
         Drone drone;
         int limiteCm = 500;

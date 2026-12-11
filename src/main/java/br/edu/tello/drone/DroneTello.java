@@ -13,13 +13,12 @@ import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 
-/** Tello real: traduz as operações em comandos de texto do SDK enviados por UDP. */
 public class DroneTello implements Drone {
 
     public static final String IP_PADRAO = "192.168.10.1";
     public static final int PORTA_PADRAO = 8889;
     public static final int TIMEOUT_CURTO_MS = 5_000;
-    public static final int TIMEOUT_MOVIMENTO_MS = 15_000;
+    public static final int TIMEOUT_MOVIMENTO_MS = 10_000;
 
     private final InetAddress endereco;
     private final int porta;
@@ -103,7 +102,6 @@ public class DroneTello implements Drone {
         }
     }
 
-    /** Envia o comando e espera a resposta; nunca reenvia por conta própria. */
     private String enviar(String comando, int timeoutMs) throws DroneException {
         if (socket == null) {
             throw new ComandoRejeitadoException(comando, "drone não conectado");
@@ -138,7 +136,6 @@ public class DroneTello implements Drone {
         }
     }
 
-    /** Evita confundir uma resposta atrasada de um comando anterior com a do próximo. */
     private void descartarRespostasAntigas() throws IOException {
         byte[] buffer = new byte[1024];
         socket.setSoTimeout(1);
@@ -147,7 +144,6 @@ public class DroneTello implements Drone {
                 socket.receive(new DatagramPacket(buffer, buffer.length));
             }
         } catch (SocketTimeoutException e) {
-            // buffer vazio
         }
     }
 }

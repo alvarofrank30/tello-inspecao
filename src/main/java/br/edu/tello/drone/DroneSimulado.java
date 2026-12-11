@@ -4,7 +4,6 @@ import br.edu.tello.excecao.ComandoRejeitadoException;
 import br.edu.tello.excecao.DroneException;
 import br.edu.tello.excecao.FalhaComunicacaoException;
 
-/** Drone de mentira: guarda o próprio estado e não usa a rede. */
 public class DroneSimulado implements Drone {
 
     private final int bateria;
@@ -25,12 +24,10 @@ public class DroneSimulado implements Drone {
         this.bateria = bateria;
     }
 
-    /** Tempo simulado de cada comando; útil para acompanhar o voo na interface gráfica. */
     public void setAtrasoMs(int atrasoMs) {
         this.atrasoMs = Math.max(0, atrasoMs);
     }
 
-    /** Faz o n-ésimo avanço (começando em 1) falhar. */
     public void programarFalhaNoAvanco(int numero, TipoFalha tipo) {
         if (numero < 1 || tipo == null) {
             throw new IllegalArgumentException("Informe um avanço a partir de 1 e o tipo de falha.");
@@ -76,7 +73,6 @@ public class DroneSimulado implements Drone {
         x += cm * Math.sin(radianos);
         y += cm * Math.cos(radianos);
 
-        // Pior caso: o drone se moveu, mas a confirmação se perdeu.
         if (falhar) {
             throw new FalhaComunicacaoException(comando);
         }
@@ -100,17 +96,14 @@ public class DroneSimulado implements Drone {
         return emVoo;
     }
 
-    /** Deslocamento lateral em relação à partida, em cm. */
     public long getX() {
         return Math.round(x);
     }
 
-    /** Deslocamento frontal em relação à partida, em cm. */
     public long getY() {
         return Math.round(y);
     }
 
-    /** Graus no sentido horário em relação à orientação inicial. */
     public int getOrientacao() {
         return orientacao;
     }

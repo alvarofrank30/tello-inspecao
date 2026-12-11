@@ -49,10 +49,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
-/**
- * Tela da missão. Usa as mesmas classes do modo console: a janela só coleta os dados,
- * mostra o plano e dispara Missao.executar em segundo plano.
- */
 public class PainelPrincipal extends JPanel {
 
     static final int ATRASO_SIMULADOR_MS = 400;
@@ -111,8 +107,6 @@ public class PainelPrincipal extends JPanel {
         spLargura.addChangeListener(e -> invalidarPlano());
         spLimite.addChangeListener(e -> invalidarPlano());
     }
-
-    // ---------------------------------------------------------------- montagem
 
     private JComponent montarControles() {
         JPanel coluna = new JPanel();
@@ -217,14 +211,11 @@ public class PainelPrincipal extends JPanel {
         };
     }
 
-    // ------------------------------------------------------------------ ações
-
     private void trocarModo() {
         cartoes.show(opcoesModo, rbReal.isSelected() ? CARTAO_REAL : CARTAO_SIMULADO);
         invalidarPlano();
     }
 
-    /** Qualquer mudança nos dados exige planejar de novo. */
     private void invalidarPlano() {
         if (executando) {
             return;
@@ -263,7 +254,6 @@ public class PainelPrincipal extends JPanel {
             return;
         }
 
-        // A escolha entre drone simulado e real acontece uma única vez, aqui.
         Drone drone;
         simulado = null;
         if (rbReal.isSelected()) {
@@ -379,17 +369,13 @@ public class PainelPrincipal extends JPanel {
         controles.forEach(c -> c.setEnabled(ativos));
     }
 
-    /** Lê o spinner mesmo que o usuário tenha digitado e ainda não saído do campo. */
     private static int valor(JSpinner spinner) {
         try {
             spinner.commitEdit();
         } catch (ParseException e) {
-            // mantém o último valor válido
         }
         return ((Number) spinner.getValue()).intValue();
     }
-
-    // Separados para que os testes possam substituir as caixas de diálogo.
 
     protected boolean confirmarDecolagem() {
         int resposta = JOptionPane.showConfirmDialog(this,
@@ -403,7 +389,6 @@ public class PainelPrincipal extends JPanel {
         JOptionPane.showMessageDialog(this, mensagem, "Atenção", JOptionPane.WARNING_MESSAGE);
     }
 
-    /** Pinta a coluna de resultado e a linha conforme o status do registro. */
     private static class RenderizadorStatus extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable tabela, Object valor,
